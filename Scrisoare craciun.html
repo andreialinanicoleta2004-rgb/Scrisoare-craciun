@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Scrisoare</title>
+<style>
+  body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    flex-direction:column;
+  }
+
+  .heart-btn{
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    background: radial-gradient(circle at 30% 30%, #ff90b3, #d6294f);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 20px 40px rgba(0,0,0,0.2);
+    cursor:pointer;
+    user-select:none;
+    transition:transform .2s;
+    margin-bottom:20px;
+  }
+  .heart-btn:active{ transform:scale(.95) }
+  .heart-btn .heart-icon{
+    font-size:58px;
+    color:white;
+  }
+
+  .pin-box{
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    box-shadow:0 8px 30px rgba(0,0,0,0.15);
+    margin-bottom:20px;
+  }
+  input[type="password"]{
+    font-size:18px;
+    padding:10px;
+    border-radius:6px;
+    border:1px solid #bbb;
+    text-align:center;
+    width:100px;
+    margin-bottom:10px;
+  }
+  button{
+    padding:8px 15px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    background:#d6294f;
+    color:white;
+    font-weight:bold;
+  }
+
+  .letter{
+    display:none;
+    width:350px;
+    background:#fff3f7;
+    border:2px solid #d6294f;
+    border-radius:12px;
+    padding:20px;
+    box-shadow:0 16px 40px rgba(0,0,0,0.15);
+    white-space:pre-wrap;
+    font-size:16px;
+    line-height:1.6;
+    text-align:left;
+  }
+  .to{
+    color:#b5163c;
+    font-size:17px;
+    font-weight:bold;
+    margin-bottom:10px;
+  }
+</style>
+</head>
+<body>
+
+<div id="heartBox" class="heart-btn">
+  <div class="heart-icon">❤</div>
+</div>
+
+<div id="pinBox" class="pin-box">
+  <h3>Introdu PIN-ul</h3>
+  <input id="pinInput" type="password" maxlength="4" placeholder="****">
+  <button id="pinBtn">OK</button>
+  <div id="pinError" style="color:red; font-size:14px; display:none; margin-top:5px;">PIN greșit!</div>
+</div>
+
+<div id="letter" class="letter">
+  <div class="to">Dragul meu,</div>
+Dragostea mea,
+
+Dacă citești asta, înseamnă că ai introdus PIN-ul corect.  
+Tu ești motivul pentru care zâmbesc în fiecare zi.
+
+Cu dragoste,  
+❤️
+</div>
+
+<script>
+  const heartBox = document.getElementById('heartBox');
+  const pinBox = document.getElementById('pinBox');
+  const pinInput = document.getElementById('pinInput');
+  const pinBtn = document.getElementById('pinBtn');
+  const pinError = document.getElementById('pinError');
+  const letter = document.getElementById('letter');
+
+  heartBox.onclick = () => {
+    heartBox.style.display = "none";
+    pinBox.style.display = "flex";
+    pinInput.focus();
+  }
+
+  pinBtn.onclick = () => {
+    if(pinInput.value === "1610"){
+      pinBox.style.display = "none";
+      letter.style.display = "block";
+    } else {
+      pinError.style.display = "block";
+      setTimeout(()=> pinError.style.display="none", 1500);
+      pinInput.value="";
+      pinInput.focus();
+    }
+  }
+</script>
+
+</body>
+</html>
